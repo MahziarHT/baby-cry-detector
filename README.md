@@ -168,7 +168,6 @@ NOTICE / LICENSE / requirements.txt
 Datasets are **linked, not re-hosted** (see `NOTICE` for each source and license):
 
 - [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) — ODbL 1.0 / DbCL 1.0
-- [UrbanSound8K](https://urbansounddataset.weebly.com/urbansound8k.html) — noise class
 - complementary classes (laugh / noise / silence) from public sources listed in `NOTICE`
 
 ## 📖 Citation
@@ -201,7 +200,6 @@ donate-a-cry, not using its weights):
 - [DeepInfant](https://github.com/skytells-research/DeepInfant) (Skytells AI Research,
   Apache-2.0) — the base CNN-LSTM architecture this model re-implements
 - [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) — cry classes
-- [UrbanSound8K](https://urbansounddataset.weebly.com/urbansound8k.html) — noise class
 - [Audio Spectrogram Transformer](https://github.com/YuanGongND/ast) (BSD-3-Clause) —
   research comparison model
 
