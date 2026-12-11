@@ -1,0 +1,66 @@
+NOTICE
+======
+
+This project includes weights derived from the Audio Spectrogram Transformer (AST):
+  https://github.com/YuanGongND/ast  (BSD-3-Clause)
+  Base checkpoint: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593
+The full upstream license text follows:
+
+------------------------------------------------------------------
+BSD 3-Clause License
+
+Copyright (c) 2021, Yuan Gong
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+------------------------------------------------------------------
+
+DATASETS (linked, not re-hosted)
+--------------------------------
+1. donate-a-cry corpus — Open Database License (ODbL 1.0) for the database and
+   Database Contents License (DbCL 1.0) for individual files:
+   https://github.com/gveres/donateacry-corpus
+   NOTE: ODbL (not MIT). Model weights are published; the audio itself is not
+   re-hosted. The corpus README also asks anyone working with the corpus to drop
+   a line at hello@newparentsapps.com (courtesy notification — recommended).
+   The cry classes of this project (belly_pain, burping, cold_hot, discomfort,
+   hungry) follow the donate-a-cry filename convention and are traceable to the
+   "donateacry_corpus_cleaned_and_updated_data" bucket of the same repository.
+2. UrbanSound8K (source of the 'noise' class) — research use with acknowledgment:
+   https://urbansounddataset.weebly.com/urbansound8k.html
+   Audio rights remain with the Freesound contributors; do not redistribute the audio.
+3. Access mirror — Kaggle "Baby Crying Sounds Dataset" (mennaahmed23):
+   https://www.kaggle.com/datasets/mennaahmed23/baby-crying-sounds-dataset
+   LICENSE STATUS: the Kaggle page states no license ("unknown"). A peer-reviewed
+   publication describing this dataset (Héritier et al. 2025,
+   https://www.sciencedirect.com/science/article/pii/S2666827025001744) lists it
+   as CC BY-NC 4.0; an independent 2026 audit (arXiv:2608.08989) lists it as
+   "license unspecified". Accordingly: attribution is given here, the audio is
+   not re-hosted, and any element that cannot be traced to sources 1 or 2 is
+   treated as non-commercial, attribution-only material. The authoritative,
+   clearly-licensed upstream for the cry classes is source 1, not this mirror.
+
+Own code and CNN-BiLSTM weights: MIT (see LICENSE).
