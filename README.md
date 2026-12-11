@@ -160,7 +160,7 @@ code/infer_onnx.py           # ONNX inference (file mode, sliding window)
 code/realtime.py             # optional mic streaming demo
 code/evaluate.py             # re-run test evaluation on your own clips
 results/eval_results.json    # every number behind the claims
-NOTICE / LICENSE / requirements.txt / requirements-dev.txt
+NOTICE / LICENSE / requirements.txt
 ```
 
 ## 📚 Data & licenses
