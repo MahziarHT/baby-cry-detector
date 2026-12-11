@@ -1,0 +1,220 @@
+{
+ "original_clipwise": {
+  "note": "Numbers from the original verify_model.py report - clip-wise split, 456 duplicates removed, test evaluated once at the end",
+  "splits": {
+   "train": 645,
+   "val": 96,
+   "test": 116,
+   "total": 857,
+   "dups_removed": 456
+  },
+  "binary_cnn_bilstm_3_seeds": {
+   "seed_42": {
+    "val_acc": 0.9896,
+    "val_macroF1": 0.9808,
+    "test_acc": 0.8966,
+    "test_macroF1": 0.8651,
+    "test_noncry_recall": 0.667
+   },
+   "seed_1": {
+    "val_acc": 0.9896,
+    "val_macroF1": 0.9808,
+    "test_acc": 0.9741,
+    "test_macroF1": 0.9696,
+    "test_noncry_recall": 0.944
+   },
+   "seed_2": {
+    "val_acc": 0.9896,
+    "val_macroF1": 0.9808,
+    "test_acc": 0.9569,
+    "test_macroF1": 0.9493,
+    "test_noncry_recall": 0.917
+   },
+   "mean_test_acc": 0.9425,
+   "sd": 0.0407,
+   "majority_baseline": 0.6897
+  },
+  "sixclass_cnn_4_seeds_test_acc": [
+   0.4105,
+   0.3474,
+   0.4211,
+   0.4421
+  ],
+  "sixclass_cnn_mean_test_acc": 0.4053,
+  "ast_6class": {
+   "val_acc": 0.5158,
+   "val_macroF1": 0.5115,
+   "test_acc": 0.4947,
+   "test_macroF1": 0.4927
+  },
+  "sixclass_majority_baseline": 0.1895
+ },
+ "subjectwise_retrain": {
+  "runs": [
+   {
+    "task": "binary",
+    "seed": 42,
+    "ok": true,
+    "dir": "runs_sw/run_20261210_134100",
+    "val": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "raw": "val: accuracy=1.0000  macro-F1=1.0000\n\n              precision    recall  f1-score   support\n\n     non_cry      1.000     1.000     1.000        12\n         cry      1.000     1.000     1.000        62\n\n    accuracy                          1.000        74\n   macro avg      1.000     1.000     1.000        74\nweighted avg      1.000     1.000     1.000        74\n"
+    },
+    "test": {
+     "accuracy": 0.887,
+     "macro_f1": 0.8862,
+     "raw": "test: accuracy=0.8870  macro-F1=0.8862\n\n              precision    recall  f1-score   support\n\n     non_cry      0.966     0.835     0.896       103\n         cry      0.807     0.959     0.877        74\n\n    accuracy                          0.887       177\n   macro avg      0.887     0.897     0.886       177\nweighted avg      0.900     0.887     0.888       177\n"
+    }
+   },
+   {
+    "task": "binary",
+    "seed": 1,
+    "ok": true,
+    "dir": "runs_sw/run_20261210_134156",
+    "val": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "raw": "val: accuracy=1.0000  macro-F1=1.0000\n\n              precision    recall  f1-score   support\n\n     non_cry      1.000     1.000     1.000        12\n         cry      1.000     1.000     1.000        62\n\n    accuracy                          1.000        74\n   macro avg      1.000     1.000     1.000        74\nweighted avg      1.000     1.000     1.000        74\n"
+    },
+    "test": {
+     "accuracy": 0.8023,
+     "macro_f1": 0.8022,
+     "raw": "test: accuracy=0.8023  macro-F1=0.8022\n\n              precision    recall  f1-score   support\n\n     non_cry      0.986     0.670     0.798       103\n         cry      0.682     0.986     0.807        74\n\n    accuracy                          0.802       177\n   macro avg      0.834     0.828     0.802       177\nweighted avg      0.859     0.802     0.801       177\n"
+    }
+   },
+   {
+    "task": "binary",
+    "seed": 2,
+    "ok": true,
+    "dir": "runs_sw/run_20261210_134245",
+    "val": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "raw": "val: accuracy=1.0000  macro-F1=1.0000\n\n              precision    recall  f1-score   support\n\n     non_cry      1.000     1.000     1.000        12\n         cry      1.000     1.000     1.000        62\n\n    accuracy                          1.000        74\n   macro avg      1.000     1.000     1.000        74\nweighted avg      1.000     1.000     1.000        74\n"
+    },
+    "test": {
+     "accuracy": 0.7119,
+     "macro_f1": 0.7081,
+     "raw": "test: accuracy=0.7119  macro-F1=0.7081\n\n              precision    recall  f1-score   support\n\n     non_cry      0.981     0.515     0.675       103\n         cry      0.593     0.986     0.741        74\n\n    accuracy                          0.712       177\n   macro avg      0.787     0.751     0.708       177\nweighted avg      0.819     0.712     0.703       177\n"
+    }
+   },
+   {
+    "task": "sixcls",
+    "seed": 3,
+    "ok": true,
+    "dir": "runs_sw/run_20261210_134345",
+    "val": {
+     "accuracy": 0.5205,
+     "macro_f1": 0.4859,
+     "raw": "val: accuracy=0.5205  macro-F1=0.4859\n\n              precision    recall  f1-score   support\n\n  belly_pain      0.875     0.500     0.636        14\n     burping      0.438     0.538     0.483        13\n    cold_hot      0.000     0.000     0.000        12\n  discomfort      0.300     0.500     0.375        12\n      hungry      0.375     0.600     0.462        10\n       noise      0.923     1.000     0.960        12\n\n    accuracy                          0.521        73\n   macro avg      0.485     0.523     0.486        73\nweighted avg      0.498     0.521     0.491        73\n"
+    },
+    "test": {
+     "accuracy": 0.4318,
+     "macro_f1": 0.3966,
+     "raw": "test: accuracy=0.4318  macro-F1=0.3966\n\n              precision    recall  f1-score   support\n\n  belly_pain      0.875     0.412     0.560        17\n     burping      0.300     0.545     0.387        11\n    cold_hot      0.000     0.000     0.000        15\n  discomfort      0.296     0.571     0.390        14\n      hungry      0.200     0.188     0.194        16\n       noise      0.778     0.933     0.848        15\n\n    accuracy                          0.432        88\n   macro avg      0.408     0.442     0.397        88\nweighted avg      0.423     0.432     0.398        88\n"
+    }
+   },
+   {
+    "task": "ast",
+    "ok": true,
+    "dir": "runs_sw/ast_20261210_134507/best_ast",
+    "val": {
+     "accuracy": 0.5753,
+     "macro_f1": 0.5592,
+     "raw": "val: accuracy=0.5753  macro-F1=0.5592\n\n              precision    recall  f1-score   support\n\n  belly_pain      0.714     0.714     0.714        14\n     burping      0.455     0.385     0.417        13\n    cold_hot      0.500     0.667     0.571        12\n  discomfort      0.294     0.417     0.345        12\n      hungry      0.667     0.200     0.308        10\n       noise      1.000     1.000     1.000        12\n\n    accuracy                          0.575        73\n   macro avg      0.605     0.564     0.559        73\nweighted avg      0.604     0.575     0.568        73\n"
+    },
+    "test": {
+     "accuracy": 0.4773,
+     "macro_f1": 0.4401,
+     "raw": "test: accuracy=0.4773  macro-F1=0.4401\n\n              precision    recall  f1-score   support\n\n  belly_pain      0.611     0.647     0.629        17\n     burping      0.364     0.364     0.364        11\n    cold_hot      0.308     0.533     0.390        15\n  discomfort      0.235     0.286     0.258        14\n      hungry      0.000     0.000     0.000        16\n       noise      1.000     1.000     1.000        15\n\n    accuracy                          0.477        88\n   macro avg      0.420     0.472     0.440        88\nweighted avg      0.424     0.477     0.445        88\n"
+    }
+   }
+  ]
+ },
+ "thresholds": {
+  "model_dir": "runs_sw/run_20261210_134245",
+  "eval_source": "Subject-wise test split (retrained models; seed selection on validation only)",
+  "n_eval": 177,
+  "acc_at_argmax": 0.8757062146892656,
+  "max_f1_point": {
+   "threshold": 0.85,
+   "precision": 0.9859154929577465,
+   "recall": 0.9459459459459459,
+   "f1": 0.9655172413793103,
+   "far": 0.009708737864077669
+  },
+  "alarm_operating_point": {
+   "threshold": 0.6,
+   "precision": 0.9113924050632911,
+   "recall": 0.972972972972973,
+   "f1": 0.9411764705882353,
+   "far": 0.06796116504854369
+  },
+  "alarm_rule": "smallest threshold with precision >= 0.90; otherwise the max-F1 point",
+  "cry_column_index": 1,
+  "labels": [
+   "non_cry",
+   "cry"
+  ],
+  "mel_verified": true,
+  "mel_val_acc": 1.0,
+  "mel_recipe": {
+   "n_mels": 80,
+   "log": "ln",
+   "fmax": 8000.0,
+   "htk": false,
+   "std": true
+  }
+ },
+ "baselines": {
+  "binary": {
+   "majority_baseline_acc": 0.5819209039548022,
+   "logreg_mfcc_acc": 0.9887005649717514,
+   "logreg_mfcc_macroF1": 0.9883429926238145,
+   "n_test": 177
+  },
+  "sixcls": {
+   "majority_baseline_acc": 0.19318181818181818,
+   "logreg_mfcc_acc": 0.38636363636363635,
+   "logreg_mfcc_macroF1": 0.3766248489511858,
+   "n_test": 88
+  }
+ },
+ "export": {
+  "cnn": {
+   "mel_verified": true,
+   "mel_recipe": {
+    "n_mels": 80,
+    "log": "ln",
+    "fmax": 8000.0,
+    "htk": false,
+    "std": true
+   },
+   "mel_val_acc": 1.0,
+   "max_logit_diff_fp32_vs_torch": 3.337860107421875e-06,
+   "argmax_agreement_fp32_int8_torch": 0.9933333333333333,
+   "acc_fp32": 0.8933333333333333,
+   "acc_int8": 0.9,
+   "n_validated": 150,
+   "latency_cpu": {
+    "fp32": {
+     "median_s": 0.04421579837799072,
+     "n": 10
+    },
+    "int8": {
+     "median_s": 0.023615717887878418,
+     "n": 10
+    }
+   },
+   "fp32_mb": 75.55139350891113,
+   "int8_mb": 20.00998878479004
+  },
+  "ast": {
+   "source": "runs_sw/ast_20261210_134507/best_ast",
+   "exporter": "torch.onnx (opset 17)",
+   "fp32_mb": 329.1525049209595,
+   "int8_mb": 85.82354259490967
+  }
+ }
+}
