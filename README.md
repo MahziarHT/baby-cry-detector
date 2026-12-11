@@ -1,6 +1,6 @@
 # 🍼 Baby Cry Detector
 
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Weights_on_Hugging_Face-yellow)](<HF-MODEL-URL>)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Weights_on_Hugging_Face-yellow)](https://huggingface.co/MahziarHT/CNN-BiLSTM-cry-detector)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Inference](https://img.shields.io/badge/inference-ONNX_Runtime-005CED)](https://onnxruntime.ai/)
@@ -16,31 +16,99 @@ removed before splitting. Ships with fp32 **and** INT8 quantized ONNX weights
 **it has been validated on desktop CPU only** and still needs on-device validation
 before relying on embedded use.
 
-## 🤗 Trained model (weights)
+## 🤗 What is on Hugging Face — one model, two weight files
 
-Weights are hosted on Hugging Face — **audio is linked, never re-hosted**:
+Everything lives in a single Hugging Face repo:
+**[MahziarHT/CNN-BiLSTM-cry-detector](https://huggingface.co/MahziarHT/CNN-BiLSTM-cry-detector)**.
+It is **one detector** released at
+two precisions of the same network — not two different models. Audio is linked,
+never re-hosted:
 
-| artifact | size | accuracy (150 val clips) | link |
+| file | size | what it is | accuracy |
 |---|---|---|---|
-| `model_int8.onnx` (recommended, embedded) | 20 MB | 90.0% | <HF-MODEL-URL>/blob/main/model_int8.onnx |
-| `model_fp32.onnx` | 75.6 MB | 89.3% | <HF-MODEL-URL>/blob/main/model_fp32.onnx |
-| `labels.json` (incl. alarm operating point) | — | — | <HF-MODEL-URL>/blob/main/labels.json |
+| `model_int8.onnx` (recommended, embedded) | 20.0 MB | production weights, INT8-quantized | 90.0% on the 150-clip export check |
+| `model_fp32.onnx` | 75.6 MB | full-precision weights | 89.3% on the same export check |
+| `labels.json` | <1 KB | metadata: class order, alarm threshold 0.6, mel recipe | — (not a model) |
 
-## 📊 Results (held-out test, evaluated once, no tuning on test)
+The "export check" accuracies above prove the exported files reproduce the trained
+model on 150 held-out clips. The **headline test accuracy is 88.7%** — see Results.
+
+## 📊 Results — the three questions, kept separate
+
+All headline numbers come from the **subject-wise held-out test split (177 clips)**,
+evaluated once, with no tuning on the test set. Every number is traceable in
+`results/eval_results.json`.
+
+### 1) Can it tell crying from non-crying? (binary accuracy — the main result)
 
 | model / split | test accuracy | test macro-F1 |
 |---|---|---|
 | binary (seed 42) | **88.7%** | 88.6% |
 | binary (seed 1) | 80.2% | 80.2% |
 | binary (seed 2) | 71.2% | 70.8% |
-| sixcls (seed 3) | 43.2% | 39.7% |
-| ast (seed −) | 47.7% | 44.0% |
 | binary — mean ± sd over 3 seeds | 80.0% ± 8.8 | 79.9% ± 8.9 |
 
-At the documented alarm operating point (threshold 0.6): precision 91.1%,
-recall 97.3%, false-alarm rate 6.8% on the subject-wise test split. INT8 inference
-latency on desktop CPU: **22 ms** per 7-second window. Every number behind these
-claims is in `results/eval_results.json`.
+### 2) How sensitive is it to real cries — and how often does it cry wolf? (alarm behaviour)
+
+At the documented alarm operating point (threshold 0.6, stored in `labels.json`),
+binary model (seed 42), subject-wise test split:
+
+- **Sensitivity (recall on real cries): 97.3%** — of all true cry windows, this share triggers an alarm
+- **Precision when alarming: 91.1%** — of all alarms, this share is a real cry
+- **False-alarm rate: 6.8%** — share of non-cry windows wrongly flagged
+
+These three are the numbers that matter if you use the model as a baby alarm.
+
+### 3) Can it tell WHY the baby cries? (cry-type classification — research only)
+
+Six classes: belly_pain, burping, cold_hot, discomfort, hungry, noise.
+
+| model / split | test accuracy | test macro-F1 |
+|---|---|---|
+| sixcls CNN (seed 3) | 43.2% | 39.7% |
+| AST (research comparison) | 47.7% | 44.0% |
+| majority baseline | 19.3% | — |
+
+Well above chance, but far from deployment — the `cold_hot` class has near-zero
+recall. This task is **limited by labeled data, not by the architecture** (see
+Limitations). The AST numbers are an internal research comparison only; **the AST
+model itself is not published on Hugging Face** — its results live in
+`results/eval_results.json`.
+
+INT8 inference latency on desktop CPU: **23.6 ms** per 7-second window.
+
+## 🔎 How this compares with DeepInfant
+
+The architecture of this model follows [DeepInfant](https://github.com/skytells-research/DeepInfant)
+(Skytells AI Research, Apache-2.0), retrained from scratch — we do not use its weights.
+DeepInfant advertises **89%** accuracy for its V2 model (75–78% for its older
+variants), on an evaluation split it does not document, and ships Apple-only CoreML
+weights.
+
+We therefore make **no superiority claim**. What we claim is different in kind:
+
+1. **Documented protocol** — subject-wise split with duplicate removal, three seeds,
+   the test set touched exactly once, every number traceable in
+   `results/eval_results.json`.
+2. **Portable, validated weights** — cross-platform ONNX (not Apple-only), with a
+   numerically validated INT8 export (99.3% argmax agreement, max logit diff 3.3e-06).
+3. **A documented alarm operating point** (threshold 0.6: sensitivity 97.3%,
+   false-alarm rate 6.8%) that you can actually deploy against.
+
+To our knowledge, infant-cry detectors that publish open weights *together with* a
+complete, reproducible, subject-wise evaluation protocol are rare — transparency,
+not a leaderboard number, is the selling point of this release.
+
+## ⚠️ Limitations & future work
+
+- **Cry-type classification needs more data, not a bigger model.** donate-a-cry has
+  few labeled clips per cry reason (the `cold_hot` class has near-zero recall), so
+  6-class performance (43.2% accuracy) is far from deployment. More recordings per
+  cry reason, more babies, and noisier real-home conditions are the main lever for
+  improvement.
+- **Desktop-only INT8 validation** — on-device (Raspberry Pi Zero 2 W) validation is
+  future work; the README deliberately keeps the honest claim until then.
+- **Binary by design** — the released model answers "is this a cry?", not "why".
 
 ## 🧠 Architecture
 
@@ -92,7 +160,7 @@ code/infer_onnx.py           # ONNX inference (file mode, sliding window)
 code/realtime.py             # optional mic streaming demo
 code/evaluate.py             # re-run test evaluation on your own clips
 results/eval_results.json    # every number behind the claims
-NOTICE / LICENSE / requirements.txt
+NOTICE / LICENSE / requirements.txt / requirements-dev.txt
 ```
 
 ## 📚 Data & licenses
@@ -108,7 +176,7 @@ Datasets are **linked, not re-hosted** (see `NOTICE` for each source and license
 If you use this model or code, please cite:
 
 ```bibtex
-@software{hosseinii_tabar_2026_baby_cry_detector,
+@software{hosseini_tabar_2026_baby_cry_detector,
   author  = {Hosseini Tabar, Mahziar},
   title   = {Baby Cry Detector: a subject-wise evaluated CNN-BiLSTM cry detector with INT8 ONNX weights},
   year    = {2026},
