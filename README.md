@@ -173,9 +173,6 @@ NOTICE / LICENSE / requirements.txt
 - **Classes:** the released model is binary (cry vs non-cry; the non-cry side is the
   dataset's noise class). The six-class research evaluation covers belly_pain,
   burping, cold_hot, discomfort, hungry, noise.
-- **Upstream credit:** the class structure and file naming trace to the
-  [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) (ODbL 1.0 / DbCL 1.0) —
-  credited as the original upstream source.
 - The Kaggle page states no license (described as CC BY-NC 4.0 in Héritier et al. 2025;
   "unspecified" in arXiv:2608.08989) — therefore **audio is linked, never re-hosted**;
   full details in `NOTICE`.
@@ -211,8 +208,6 @@ public Kaggle baby-cry dataset, not using DeepInfant's weights):
   Apache-2.0) — the base CNN-LSTM architecture this model re-implements
 - [Baby Crying Sounds Dataset](https://www.kaggle.com/datasets/mennaahmed23/baby-crying-sounds-dataset/data)
   (Kaggle, mennaahmed23) — the training data
-- [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) — upstream origin
-  of the dataset's class taxonomy
 - [Audio Spectrogram Transformer](https://github.com/YuanGongND/ast) (BSD-3-Clause) —
   research comparison model
 
