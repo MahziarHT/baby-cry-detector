@@ -101,7 +101,7 @@ not a leaderboard number, is the selling point of this release.
 
 ## ⚠️ Limitations & future work
 
-- **Cry-type classification needs more data, not a bigger model.** donate-a-cry has
+- **Cry-type classification needs more data, not a bigger model.** The dataset has
   few labeled clips per cry reason (the `cold_hot` class has near-zero recall), so
   6-class performance (43.2% accuracy) is far from deployment. More recordings per
   cry reason, more babies, and noisier real-home conditions are the main lever for
@@ -163,12 +163,22 @@ results/eval_results.json    # every number behind the claims
 NOTICE / LICENSE / requirements.txt
 ```
 
-## 📚 Data & licenses
+## 📚 Dataset & licenses
 
-Datasets are **linked, not re-hosted** (see `NOTICE` for each source and license):
-
-- [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) — ODbL 1.0 / DbCL 1.0
-- complementary classes (laugh / noise / silence) from public sources listed in `NOTICE`
+- **Single source:** [Baby Crying Sounds Dataset](https://www.kaggle.com/datasets/mennaahmed23/baby-crying-sounds-dataset/data)
+  (Kaggle, mennaahmed23) — the only dataset used for training and evaluation.
+- **Deduplicated by us:** the Kaggle release contains augmented duplicate recordings;
+  all duplicate/overlapping copies were removed before splitting (456 removed,
+  857 unique clips kept), so near-duplicate leakage cannot inflate the accuracy.
+- **Classes:** the released model is binary (cry vs non-cry; the non-cry side is the
+  dataset's noise class). The six-class research evaluation covers belly_pain,
+  burping, cold_hot, discomfort, hungry, noise.
+- **Upstream credit:** the class structure and file naming trace to the
+  [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) (ODbL 1.0 / DbCL 1.0) —
+  credited as the original upstream source.
+- The Kaggle page states no license (described as CC BY-NC 4.0 in Héritier et al. 2025;
+  "unspecified" in arXiv:2608.08989) — therefore **audio is linked, never re-hosted**;
+  full details in `NOTICE`.
 
 ## 📖 Citation
 
@@ -183,8 +193,8 @@ If you use this model or code, please cite:
 }
 ```
 
-The model architecture is based on DeepInfant (retrained from scratch on
-donate-a-cry, not using its weights):
+The model architecture is based on DeepInfant (retrained from scratch on the
+public Kaggle baby-cry dataset, not using DeepInfant's weights):
 
 ```bibtex
 @article{DeepInfant,
@@ -199,7 +209,10 @@ donate-a-cry, not using its weights):
 
 - [DeepInfant](https://github.com/skytells-research/DeepInfant) (Skytells AI Research,
   Apache-2.0) — the base CNN-LSTM architecture this model re-implements
-- [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) — cry classes
+- [Baby Crying Sounds Dataset](https://www.kaggle.com/datasets/mennaahmed23/baby-crying-sounds-dataset/data)
+  (Kaggle, mennaahmed23) — the training data
+- [donate-a-cry corpus](https://github.com/gveres/donateacry-corpus) — upstream origin
+  of the dataset's class taxonomy
 - [Audio Spectrogram Transformer](https://github.com/YuanGongND/ast) (BSD-3-Clause) —
   research comparison model
 
